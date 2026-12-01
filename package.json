@@ -7,6 +7,7 @@
   "scripts": {
     "solve": "tsx",
     "solve:2026": "tsx src/2026/index.ts",
+    "solve:2027": "tsx src/2027/index.ts",
     "watch": "tsx watch",
     "check": "tsc --noEmit"
   }
