@@ -20,7 +20,7 @@ export function part1(lines: string[], logger: Logger): Solution {
 	for (const line of lines) {
 		const n = tryParseInt(line);
 		if (!n) continue;
-		dict[n] = (dict[n] || 0) + 1;
+		dict[n] += 1;
 	}
 
 	logger.log(`part01 - dict:`, dict);

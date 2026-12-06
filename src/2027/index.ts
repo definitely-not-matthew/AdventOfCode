@@ -1,16 +1,31 @@
 import { formatSolution, separator } from '@/utils/string-formatter';
 import { solve as solve01 } from './day01';
+import { solve as solve02 } from './day02';
+import { solve as solve03 } from './day03';
+import { solve as solve04 } from './day04';
 import { DaySolution } from '@/types/solution';
 import { Logger } from '@/utils/logger';
 
 type SolutionFunc = (logger: Logger) => DaySolution;
 type SolutionFuncDebug = { solutionFunc: SolutionFunc; disabled?: boolean };
 
-const debugMode = true;
+const debugMode = false;
 
 const solutions: SolutionFuncDebug[] = [
 	{
 		solutionFunc: solve01,
+		disabled: false,
+	},
+	{
+		solutionFunc: solve02,
+		disabled: false,
+	},
+	{
+		solutionFunc: solve03,
+		disabled: false,
+	},
+	{
+		solutionFunc: solve04,
 		disabled: false,
 	},
 ];
