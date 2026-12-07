@@ -1,27 +1,59 @@
-import { solve as solve_day01 } from "@/2026/day01";
-import { solve as solve_day05 } from "@/2026/day05";
-import { solve as solve_day06 } from "@/2026/day06";
+import { formatSolution, separator } from '@/utils/string-formatter';
+import { solve as solve01 } from './day01';
+import { solve as solve02 } from './day02';
+import { solve as solve03 } from './day03';
+import { solve as solve04 } from './day04';
+import { DaySolution } from '@/types/solution';
+import { Logger } from '@/utils/logger';
 
-import { DaySolution } from "@/types/solution";
-import {
-  formatSolution,
-  separator,
-  formatYear,
-} from "@/utils/string-formatter";
-import { styleText } from "util";
+type SolutionFunc = (logger: Logger) => DaySolution;
+type SolutionFuncDebug = { solutionFunc: SolutionFunc; disabled?: boolean };
 
-const solutions2026 = [solve_day06()];
+const debugMode = false;
 
-function printYearlySolutions(solutions: DaySolution[], year: number) {
-  console.log(formatYear(year));
-  solutions2026.forEach((day) => {
-    const formattedSolution = formatSolution(day);
-    console.log(formattedSolution.header);
-    formattedSolution.parts.forEach((p) => console.log(p));
-  });
-  console.log(separator());
+const solutions: SolutionFuncDebug[] = [
+	{
+		solutionFunc: solve01,
+		disabled: false,
+	},
+	{
+		solutionFunc: solve02,
+		disabled: false,
+	},
+	{
+		solutionFunc: solve03,
+		disabled: false,
+	},
+	{
+		solutionFunc: solve04,
+		disabled: false,
+	},
+];
+
+function invokeSolutions(
+	solutionFunctions: SolutionFuncDebug[],
+	logger: Logger,
+) {
+	const filteredSolutions = solutionFunctions.filter((fn) => !fn.disabled);
+
+	return filteredSolutions.map((fn) => fn.solutionFunc(logger));
 }
 
-console.log(styleText(["italic", "bgGreen"], "Advent of Code solutions"));
+function printSolutions(solutions: DaySolution[]) {
+	console.log(separator());
+	console.log('Advent Of Code 2027 Solutions');
 
-printYearlySolutions(solutions2026, 2026);
+	solutions.forEach((sln) => {
+		const formattedSln = formatSolution(sln);
+		console.log(formattedSln.header);
+		formattedSln.parts.forEach((part) => console.log(part));
+	});
+
+	console.log(separator());
+}
+
+//Run the solutions
+
+const solutionResults = invokeSolutions(solutions, new Logger(debugMode));
+
+printSolutions(solutionResults);
